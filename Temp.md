@@ -15,7 +15,7 @@
 ```
 
 ## Create SQL Server table
-
+```sql
 CREATE TABLE dim_customer (
     -- Surrogate and Natural Keys
     customer_key         BIGINT NOT NULL PRIMARY KEY,  -- Auto-increment / hash surrogate key
@@ -51,13 +51,13 @@ CREATE TABLE dim_customer (
     is_current           BIT NOT NULL DEFAULT 1,
     version_number       INT NOT NULL DEFAULT 1
 );
-
+```
 ## Create SQL Server procedure
 
 migrations\sqlserver\usp_GetCustomerDetails.sql
 
 Generete a SQL Server stored procedure to get information of a custormer basing on the dim_customer table above
-
+```sql
 CREATE OR ALTER PROCEDURE dbo.usp_GetCustomerDetails
     @CustomerID           VARCHAR(64) = NULL,   -- Operational Natural Key (e.g., 'CUST-00001')
     @CustomerKey          BIGINT      = NULL,   -- Specific DW Surrogate Key (e.g., 10001)
@@ -179,6 +179,7 @@ BEGIN
     ORDER BY version_number DESC;
 END;
 GO
+```
 
 docs\OpenAPI\v3\openapi.yml
 
