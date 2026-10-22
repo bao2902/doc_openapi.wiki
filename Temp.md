@@ -1,6 +1,18 @@
 
 # Prerequisites
 
+```sql
+  -- Demographics & Profile Attributes
+  first_name        VARCHAR(100),
+  last_name         VARCHAR(100),
+  full_name         VARCHAR(200),        -- Pre-concatenated for analytical UI speed
+  email             VARCHAR(255),
+  phone_number      VARCHAR(50),
+  gender            VARCHAR(20),
+  date_of_birth     DATE,
+  customer_segment  VARCHAR(50),         -- e.g., 'Retail', 'SMB', 'Enterprise'
+  loyalty_tier      VARCHAR(50),         -- e.g., 'Bronze', 'Silver', 'Gold'
+
 ## Create SQL Server table
 
 CREATE TABLE dim_customer (
