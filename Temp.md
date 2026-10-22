@@ -1,19 +1,6 @@
 
 # Prerequisites
 
-```sql
-  -- Demographics & Profile Attributes
-  first_name        VARCHAR(100),
-  last_name         VARCHAR(100),
-  full_name         VARCHAR(200),        -- Pre-concatenated for analytical UI speed
-  email             VARCHAR(255),
-  phone_number      VARCHAR(50),
-  gender            VARCHAR(20),
-  date_of_birth     DATE,
-  customer_segment  VARCHAR(50),         -- e.g., 'Retail', 'SMB', 'Enterprise'
-  loyalty_tier      VARCHAR(50),         -- e.g., 'Bronze', 'Silver', 'Gold'
-```
-
 ## Create SQL Server table
 ```sql
 CREATE TABLE dim_customer (
@@ -181,10 +168,12 @@ END;
 GO
 ```
 
+## Create openapi.yml
+
 docs\OpenAPI\v3\openapi.yml
 
 Generate the OpenAPI Specification for the usp_GetCustomerDetails procedure above
-
+```yml
 openapi: 3.0.3
 info:
   title: Customer Data Warehouse API
@@ -267,3 +256,4 @@ components:
       required: false
       schema:
         $ref: '_misc.yml#/components/schemas/customer_id'
+```
