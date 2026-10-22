@@ -12,6 +12,7 @@
   date_of_birth     DATE,
   customer_segment  VARCHAR(50),         -- e.g., 'Retail', 'SMB', 'Enterprise'
   loyalty_tier      VARCHAR(50),         -- e.g., 'Bronze', 'Silver', 'Gold'
+```
 
 ## Create SQL Server table
 
