@@ -284,10 +284,150 @@ The endpoint accepts four optional query parameters to flexibly query active or 
 5. Modular Reusability (components)
 * Instead of duplicating schema definitions inside a single file, it defines reusable parameter components (like customer_id) and uses relative file references ($ref: '_customer.yml#...' and $ref: '_misc.yml#...') to pull in schemas from separate YAML files.
 
+## Create modular component specification file
 
+docs\OpenAPI\v3\_customer.yml
 
+```yml
+components:
+  schemas:
+    CustomerDimension:
+      type: object
+      properties:
+        customer_key:
+          type: integer
+          format: int64
+          description: Surrogate key primary identifier in the data warehouse.
+          example: 10001
+        customer_id:
+          type: string
+          description: Operational source system natural key.
+          example: CUST-00001
+        first_name:
+          type: string
+          nullable: true
+          example: Jane
+        last_name:
+          type: string
+          nullable: true
+          example: Doe
+        full_name:
+          type: string
+          nullable: true
+          example: Jane Doe
+        email:
+          type: string
+          format: email
+          nullable: true
+          example: jane.doe@example.com
+        phone_number:
+          type: string
+          nullable: true
+          example: +1-555-0192
+        gender:
+          type: string
+          nullable: true
+          example: Female
+        date_of_birth:
+          type: string
+          format: date
+          nullable: true
+          example: '1988-04-12'
+        customer_segment:
+          type: string
+          nullable: true
+          example: Retail
+        loyalty_tier:
+          type: string
+          nullable: true
+          example: Gold
+        address_line_1:
+          type: string
+          nullable: true
+          example: 742 Evergreen Terrace
+        address_line_2:
+          type: string
+          nullable: true
+          example: Apt 4B
+        city:
+          type: string
+          nullable: true
+          example: Springfield
+        state_province:
+          type: string
+          nullable: true
+          example: IL
+        postal_code:
+          type: string
+          nullable: true
+          example: '62701'
+        country:
+          type: string
+          nullable: true
+          example: USA
+        registration_date:
+          type: string
+          format: date
+          nullable: true
+          example: '2021-01-15'
+        acquisition_channel:
+          type: string
+          nullable: true
+          example: Organic
+        is_active_account:
+          type: boolean
+          example: true
+        effective_start_date:
+          type: string
+          format: date-time
+          example: '2021-01-15T00:00:00Z'
+        effective_end_date:
+          type: string
+          format: date-time
+          example: '9999-12-31T23:59:59Z'
+        is_current:
+          type: boolean
+          example: true
+        version_number:
+          type: integer
+          example: 1
 
+    ErrorResponse:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+          example: BAD_REQUEST
+        message:
+          type: string
+          example: You must provide either customer_id or customer_key.
+```
 
+docs\OpenAPI\v3\_customer.yml serves as a modular component library that defines the core data schemas for customer dimensions and error responses used across your API specifications.
+
+1. CustomerDimension Schema
+This schema represents a single row from the dim_customer Slowly Changing Dimension Type 2 (SCD Type 2) data warehouse table. Its properties fall into four distinct categories:
+**Primary & Alternate Keys:**
+* customer_key: Long integer (int64) serving as the Data Warehouse Surrogate Key (e.g., 10001). Uniquely identifies a single version/row of a customer profile.
+* customer_id: String representing the source CRM's Natural/Business Key (e.g., CUST-00001). Used to identify the customer across all historical versions.
+**Customer Profile & Demographic Attributes:**
+* Personal details: first_name, last_name, full_name, email, phone_number, gender, date_of_birth.
+* Business & Marketing metadata: customer_segment, loyalty_tier, registration_date, acquisition_channel, and is_active_account (boolean).
+**Geographic / Address Attributes:**
+* Standard location fields: address_line_1, address_line_2, city, state_province, postal_code, and country.
+**SCD Type 2 Audit & Temporal Metadata:**
+* effective_start_date (date-time): Timestamp marking when this specific record version became active.
+* effective_end_date (date-time): Timestamp marking when this version was superseded (set to 9999-12-31T23:59:59Z for active records).
+* is_current (boolean): Flags whether this record is the active profile (true) or a historical snapshot (false).
+* version_number (integer): Incremental version counter for the customer lineage (e.g., 1, 2, 3).
+
+2. ErrorResponse Schema
+This schema establishes a contract for error messages returned by HTTP statuses like 400, 404, and 500.
+* code (string, required): Machine-readable error code (e.g., BAD_REQUEST, NOT_FOUND).
+* message (string, required): Human-readable error explanation detailing what went wrong or how to fix the query parameters.
 
 
 
