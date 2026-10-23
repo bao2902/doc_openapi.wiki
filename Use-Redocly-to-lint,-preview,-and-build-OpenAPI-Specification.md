@@ -527,7 +527,7 @@ docs\OpenAPI\v3\_misc.yml is a lightweight, modular schema file that acts as a s
 * Example Value: "CUST-00001"
 * Description & Regex Rule: Represents the operational Natural Key assigned to a customer by the upstream CRM or ERP system. The description establishes a strict format rule: it must match the regular expression pattern ^CUST-\d+$ (starting with CUST- followed by one or more digits).
 
-## Use Redocly to lint OpenAPI spec file
+## Use Redocly to lint OpenAPI specification file
 ```ps
 PS D:\Bao\AI_SQLServer> redocly lint docs\OpenAPI\v3\openapi.yml
 
@@ -585,7 +585,7 @@ docs\OpenAPI\v3\openapi.yml: validated in 49ms
 run `redocly lint --generate-ignore-file` to add all problems to the ignore file.
 ```
 
-## Use Redocly to live preview your API documentation
+## Use Redocly to live preview OpenAPI documentation
 ```ps
 PS D:\Bao\AI_SQLServer> cd D:\Bao\AI_SQLServer\docs
 PS D:\Bao\AI_SQLServer\docs> redocly preview 
