@@ -286,7 +286,7 @@ The endpoint accepts four optional query parameters to flexibly query active or 
 
 ## Create modular component specification file
 
-docs\OpenAPI\v3\_customer.yml
+> docs\OpenAPI\v3\_customer.yml
 
 ```yml
 components:
@@ -429,7 +429,24 @@ This schema establishes a contract for error messages returned by HTTP statuses 
 * code (string, required): Machine-readable error code (e.g., BAD_REQUEST, NOT_FOUND).
 * message (string, required): Human-readable error explanation detailing what went wrong or how to fix the query parameters.
 
+## Create modular schema specification file
 
+> docs\OpenAPI\v3\_misc.yml
 
+```yml
+components:
+  schemas:
+    customer_id:
+      type: string
+      example: "CUST-00001"
+      description: The operational natural key for the customer. Always matches `^CUST-\d+$`.
+```
+
+docs\OpenAPI\v3\_misc.yml is a lightweight, modular schema file that acts as a shared repository for common primitive data types and validation rules across your API specification.
+
+1. Target Schema: customer_id
+* Data Type: string
+* Example Value: "CUST-00001"
+* Description & Regex Rule: Represents the operational Natural Key assigned to a customer by the upstream CRM or ERP system. The description establishes a strict format rule: it must match the regular expression pattern ^CUST-\d+$ (starting with CUST- followed by one or more digits).
 
 
