@@ -168,11 +168,10 @@ END;
 GO
 ```
 
-## Create openapi.yml
+## Create primary entry-point specification file
 
 docs\OpenAPI\v3\openapi.yml
 
-Generate the OpenAPI Specification for the usp_GetCustomerDetails procedure above
 ```yml
 openapi: 3.0.3
 info:
@@ -257,3 +256,40 @@ components:
       schema:
         $ref: '_misc.yml#/components/schemas/customer_id'
 ```
+
+docs\OpenAPI\v3\openapi.yml is the primary entry-point specification file for your Customer Data Warehouse API. Written in OpenAPI 3.0.3 format, it acts as the interface contract that documents, validates, and exposes your data warehouse's dim_customer table to external consumers, microservices, or reporting platforms.
+
+1. API Metadata (openapi, info)
+* OpenAPI Version: 3.0.3
+* API Title: Customer Data Warehouse API (v1.0.0)
+* Description: Exposes read endpoints for querying customer demographic profiles and historical Slowly Changing Dimension Type 2 (SCD Type 2) records.
+
+2. Endpoint Routing (paths)
+* Defines the GET /api/v1/customers/details endpoint (operation ID: getCustomerDetails). Under the hood, this API wraps and executes a SQL stored procedure: usp_GetCustomerDetails.
+
+3. Query Parameters (parameters)
+The endpoint accepts four optional query parameters to flexibly query active or point-in-time dimensional records:
+* customer_id (Reused from _misc.yml): The operational natural/business key (e.g., CUST-00001) used to track a customer across all historical record versions.
+* customer_key: The data warehouse surrogate primary key (e.g., 10001) pointing directly to a single, specific version row.
+* as_of_date: ISO-8601 timestamp (YYYY-MM-DDTHH:mm:ssZ) used to perform point-in-time queries (matching records effective at that exact moment in history).
+* include_history: Boolean flag (default: false). When set to true, it overrides current-state filtering to return the complete SCD Type 2 version lineage for a customer_id.
+
+4. HTTP Responses (responses)
+* 200 OK: Successfully returns an array of customer records conforming to the CustomerDimension schema defined in _customer.yml.
+* 400 Bad Request: Triggered when client parameter logic fails (e.g., failing to supply either a customer_id or customer_key).
+* 404 Not Found: Triggered when no matching customer record exists for the given filter criteria.
+* 500 Internal Server Error: Catches underlying database execution errors.
+* Note on Errors: Status codes 400, 404, and 500 return standardized JSON error objects matching the ErrorResponse schema in _customer.yml.
+
+5. Modular Reusability (components)
+* Instead of duplicating schema definitions inside a single file, it defines reusable parameter components (like customer_id) and uses relative file references ($ref: '_customer.yml#...' and $ref: '_misc.yml#...') to pull in schemas from separate YAML files.
+
+
+
+
+
+
+
+
+
+
