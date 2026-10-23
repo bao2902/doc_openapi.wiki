@@ -40,7 +40,7 @@ OpenAPI Specification (OAS)—formerly known as the Swagger Specification—is a
 
 # Prerequisites
 
-## Install redocly
+## Install NodeJS and Redocly CLI
 
 **Download and install NodeJS**
 
@@ -59,8 +59,12 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 # Check Node Package Manager version
 npm -v
 11.17.0
+```
 
-# Install redocly cli
+Install Redocly CLI
+
+```ps
+# Install Redocly CLI
 npm install -g @redocly/cli
 added 1 package in 14s
 npm notice
