@@ -33,6 +33,11 @@ redocly preview is a built-in alias command in the Redocly CLI designed to launc
 redocly build-docs is the command in the Redocly CLI used to render and package an OpenAPI specification into a standalone, production-ready static HTML documentation site.
 * Where preview-docs runs a temporary local server for editing, build-docs generates static assets ready to be deployed to production.
 
+## OpenAPI Specification (OAS)
+
+OpenAPI Specification (OAS)—formerly known as the Swagger Specification—is an open-source, vendor-neutral framework for describing and defining RESTful APIs.
+* Written in either YAML or JSON, an OpenAPI file serves as a machine-readable, human-readable contract that details every aspect of an API without requiring access to the underlying backend source code.
+
 # Prerequisites
 
 ## Install redocly
@@ -235,6 +240,8 @@ BEGIN
 END;
 GO
 ```
+
+# Use Redocly to lint, preview, and build OpenAPI Specification
 
 ## Create primary entry-point specification file
 
