@@ -61,7 +61,7 @@ npm -v
 11.17.0
 ```
 
-Install Redocly CLI
+**Install Redocly CLI**
 
 ```ps
 # Install Redocly CLI
@@ -118,9 +118,8 @@ CREATE TABLE dim_customer (
 ```
 ## Create SQL Server procedure
 
-migrations\sqlserver\usp_GetCustomerDetails.sql
+> migrations\sqlserver\usp_GetCustomerDetails.sql
 
-Generete a SQL Server stored procedure to get information of a custormer basing on the dim_customer table above
 ```sql
 CREATE OR ALTER PROCEDURE dbo.usp_GetCustomerDetails
     @CustomerID           VARCHAR(64) = NULL,   -- Operational Natural Key (e.g., 'CUST-00001')
