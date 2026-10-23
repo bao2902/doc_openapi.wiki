@@ -30,29 +30,20 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 # Check Node Package Manager version
 npm -v
 11.17.0
-```
 
+# Install redocly cli
 npm install -g @redocly/cli
-	added 1 package in 14s
-	npm notice
-	npm notice New major version of npm available! 11.17.0 -> 12.0.2
-	npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.0.2
-	npm notice To update run: npm install -g npm@12.0.2
-	npm notice
-redocly --version
-	2.47.0
-# Build static HTML documentation
-redocly build-docs docs\OpenAPI\v3\openapi.yml -o docs\index.html
-	Prerendering docs
-	🎉 bundled successfully in: docs\index.html (328 KiB) [⏱ 2ms].
-# Live preview your API documentation
-redocly preview
-	Launching preview of Realm enterprise using NPX.
-	PS C:\Users\baovietnguyen\source_vscode\insights-dean-personas-data> redocly preview
-# Lint your OpenAPI spec file
-redocly lint docs\OpenAPI\v3\openapi.yml
-	❌ Validation failed with 35 errors and 34 warnings.
+added 1 package in 14s
+npm notice
+npm notice New major version of npm available! 11.17.0 -> 12.0.2
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.0.2
+npm notice To update run: npm install -g npm@12.0.2
+npm notice
 
+# Check redocly version
+redocly --version
+2.47.0
+```
 
 ## Create SQL Server table
 ```sql
@@ -501,5 +492,53 @@ docs\OpenAPI\v3\_misc.yml is a lightweight, modular schema file that acts as a s
 * Data Type: string
 * Example Value: "CUST-00001"
 * Description & Regex Rule: Represents the operational Natural Key assigned to a customer by the upstream CRM or ERP system. The description establishes a strict format rule: it must match the regular expression pattern ^CUST-\d+$ (starting with CUST- followed by one or more digits).
+
+
+## Use Redocly to build static HTML documentation
+```ps
+redocly build-docs docs\OpenAPI\v3\openapi.yml -o docs\index.html
+Prerendering docs
+🎉 bundled successfully in: docs\index.html (328 KiB) [⏱ 2ms].
+```
+<img alt="image" src="https://github.com/user-attachments/assets/5f619cd2-aa5e-48b2-b0d8-8dacabe4b64b" />
+
+## Use Redocly to live preview your API documentation
+```ps
+PS D:\Bao\AI_SQLServer> cd D:\Bao\AI_SQLServer\docs
+PS D:\Bao\AI_SQLServer\docs> redocly preview 
+
+Launching preview of Realm enterprise using NPX.
+
+(node:60848) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[info] Starting project preview mode.
+
+[info] JavaScript compiled dur="9937ms"
+[info] File system scan completed dur="28ms"
+[info] Computing scorecard...
+[info] Scorecard processed dur="29ms"
+[info] Configuring MCP servers...
+[info] Registered Docs MCP Server endpoint at /mcp
+[info] Creating default redirect for index page => /openapi/v3/openapi/other/getcustomerdetails
+[info] Preparing search documents and create indexes...
+[info] Search indexes created dur="16ms"
+[info] Initializing local database client...
+[info] Local database client initialized dur="78ms"
+
+
+  Previewing with @redocly/realm@0.139.2
+  🌐 Preview URL: http://127.0.0.1:4000
+  ✅ Status: No errors found
+  📄 Total pages: 2
+  👀 Watching for changes...
+
+Press (q) to quit
+```
+<img alt="image" src="https://github.com/user-attachments/assets/521fa870-3dbd-46b0-a4f3-433ab0900a70" />
+
+
+# Lint your OpenAPI spec file
+redocly lint docs\OpenAPI\v3\openapi.yml
+❌ Validation failed with 35 errors and 34 warnings.
 
 
