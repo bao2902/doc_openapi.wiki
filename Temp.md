@@ -9,6 +9,30 @@ Node.js is an open-source, cross-platform JavaScript runtime environment that ex
 
 npm (Node Package Manager) is the default package manager and official software registry for Node.js. It consists of two primary components: an online repository (registry) for sharing open-source JavaScript code and a command-line interface (CLI) tool for installing and managing project dependencies.
 
+## Redocly
+
+Redocly is a developer platform and tool ecosystem designed for building, managing, linting, and publishing API documentation based on OpenAPI (formerly Swagger) specifications.
+* It is best known for providing fast, modern API documentation rendering tools and powerful CLI utilities that automate API governance in CI/CD pipelines.
+
+**Redocly CLI**
+
+Redocly CLI is an open-source, command-line interface tool designed to build, validate, format, and manage OpenAPI specifications (both OpenAPI 2.0/Swagger and OpenAPI 3.x).
+* It serves as the developer-facing powerhouse of the Redocly ecosystem, enabling teams to adopt an API-as-Code workflow by managing API contracts directly inside Git repositories alongside application source code.
+
+**redocly lint**
+
+redocly lint is the command in the Redocly CLI used to perform static code analysis and quality validation on OpenAPI specifications (both OpenAPI 2.0/Swagger and OpenAPI 3.x).
+* Just as tools like ESLint or Pylint validate programming code, redocly lint validates your API definition files to catch syntax errors, broken schema references, missing documentation, and structural flaws.
+
+**redocly preview**
+
+redocly preview is a built-in alias command in the Redocly CLI designed to launch an interactive, live-reloading preview server for your API documentation directly in your web browser.
+
+**redocly build-docs**
+
+redocly build-docs is the command in the Redocly CLI used to render and package an OpenAPI specification into a standalone, production-ready static HTML documentation site.
+* Where preview-docs runs a temporary local server for editing, build-docs generates static assets ready to be deployed to production.
+
 # Prerequisites
 
 ## Install redocly
@@ -493,50 +517,6 @@ docs\OpenAPI\v3\_misc.yml is a lightweight, modular schema file that acts as a s
 * Example Value: "CUST-00001"
 * Description & Regex Rule: Represents the operational Natural Key assigned to a customer by the upstream CRM or ERP system. The description establishes a strict format rule: it must match the regular expression pattern ^CUST-\d+$ (starting with CUST- followed by one or more digits).
 
-
-## Use Redocly to build static HTML documentation
-```ps
-redocly build-docs docs\OpenAPI\v3\openapi.yml -o docs\index.html
-Prerendering docs
-🎉 bundled successfully in: docs\index.html (328 KiB) [⏱ 2ms].
-```
-<img alt="image" src="https://github.com/user-attachments/assets/5f619cd2-aa5e-48b2-b0d8-8dacabe4b64b" />
-
-## Use Redocly to live preview your API documentation
-```ps
-PS D:\Bao\AI_SQLServer> cd D:\Bao\AI_SQLServer\docs
-PS D:\Bao\AI_SQLServer\docs> redocly preview 
-
-Launching preview of Realm enterprise using NPX.
-
-(node:60848) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
-(Use `node --trace-deprecation ...` to show where the warning was created)
-[info] Starting project preview mode.
-
-[info] JavaScript compiled dur="9937ms"
-[info] File system scan completed dur="28ms"
-[info] Computing scorecard...
-[info] Scorecard processed dur="29ms"
-[info] Configuring MCP servers...
-[info] Registered Docs MCP Server endpoint at /mcp
-[info] Creating default redirect for index page => /openapi/v3/openapi/other/getcustomerdetails
-[info] Preparing search documents and create indexes...
-[info] Search indexes created dur="16ms"
-[info] Initializing local database client...
-[info] Local database client initialized dur="78ms"
-
-
-  Previewing with @redocly/realm@0.139.2
-  🌐 Preview URL: http://127.0.0.1:4000
-  ✅ Status: No errors found
-  📄 Total pages: 2
-  👀 Watching for changes...
-
-Press (q) to quit
-```
-<img alt="image" src="https://github.com/user-attachments/assets/521fa870-3dbd-46b0-a4f3-433ab0900a70" />
-
-
 ## Use Redocly to lint your OpenAPI spec file
 ```ps
 PS D:\Bao\AI_SQLServer> redocly lint docs\OpenAPI\v3\openapi.yml
@@ -594,5 +574,47 @@ docs\OpenAPI\v3\openapi.yml: validated in 49ms
 ❌ Validation failed with 2 errors and 1 warning.
 run `redocly lint --generate-ignore-file` to add all problems to the ignore file.
 ```
+
+## Use Redocly to live preview your API documentation
+```ps
+PS D:\Bao\AI_SQLServer> cd D:\Bao\AI_SQLServer\docs
+PS D:\Bao\AI_SQLServer\docs> redocly preview 
+
+Launching preview of Realm enterprise using NPX.
+
+(node:60848) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[info] Starting project preview mode.
+
+[info] JavaScript compiled dur="9937ms"
+[info] File system scan completed dur="28ms"
+[info] Computing scorecard...
+[info] Scorecard processed dur="29ms"
+[info] Configuring MCP servers...
+[info] Registered Docs MCP Server endpoint at /mcp
+[info] Creating default redirect for index page => /openapi/v3/openapi/other/getcustomerdetails
+[info] Preparing search documents and create indexes...
+[info] Search indexes created dur="16ms"
+[info] Initializing local database client...
+[info] Local database client initialized dur="78ms"
+
+
+  Previewing with @redocly/realm@0.139.2
+  🌐 Preview URL: http://127.0.0.1:4000
+  ✅ Status: No errors found
+  📄 Total pages: 2
+  👀 Watching for changes...
+
+Press (q) to quit
+```
+<img alt="image" src="https://github.com/user-attachments/assets/521fa870-3dbd-46b0-a4f3-433ab0900a70" />
+
+## Use Redocly to build static HTML documentation
+```ps
+redocly build-docs docs\OpenAPI\v3\openapi.yml -o docs\index.html
+Prerendering docs
+🎉 bundled successfully in: docs\index.html (328 KiB) [⏱ 2ms].
+```
+<img alt="image" src="https://github.com/user-attachments/assets/5f619cd2-aa5e-48b2-b0d8-8dacabe4b64b" />
 
 
