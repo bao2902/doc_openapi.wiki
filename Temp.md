@@ -1,5 +1,58 @@
 
+# Concepts
+
+## Node.js
+
+Node.js is an open-source, cross-platform JavaScript runtime environment that executes JavaScript code outside of a web browser. Built on Google Chrome's V8 JavaScript engine, it enables developers to use JavaScript for server-side scripting, building web APIs, backend services, and command-line interfaces (CLIs).
+
+**npm**
+
+npm (Node Package Manager) is the default package manager and official software registry for Node.js. It consists of two primary components: an online repository (registry) for sharing open-source JavaScript code and a command-line interface (CLI) tool for installing and managing project dependencies.
+
 # Prerequisites
+
+## Install redocly
+
+**Download and install NodeJS**
+
+* https://nodejs.org/en/download
+* "C:\Users\baovietnguyen\Downloads\node-v24.19.0-x64.msi"
+
+**Check NodeJS and Node Package Manager version**
+```ps
+# Check NodeJS version
+node -v
+v24.19.0
+
+# Change the script execution policy only for the current PowerShell session (process) to RemoteSigned
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+
+# Check Node Package Manager version
+npm -v
+11.17.0
+```
+
+npm install -g @redocly/cli
+	added 1 package in 14s
+	npm notice
+	npm notice New major version of npm available! 11.17.0 -> 12.0.2
+	npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.0.2
+	npm notice To update run: npm install -g npm@12.0.2
+	npm notice
+redocly --version
+	2.47.0
+# Build static HTML documentation
+redocly build-docs docs\OpenAPI\v3\openapi.yml -o docs\index.html
+	Prerendering docs
+	🎉 bundled successfully in: docs\index.html (328 KiB) [⏱ 2ms].
+# Live preview your API documentation
+redocly preview
+	Launching preview of Realm enterprise using NPX.
+	PS C:\Users\baovietnguyen\source_vscode\insights-dean-personas-data> redocly preview
+# Lint your OpenAPI spec file
+redocly lint docs\OpenAPI\v3\openapi.yml
+	❌ Validation failed with 35 errors and 34 warnings.
+
 
 ## Create SQL Server table
 ```sql
