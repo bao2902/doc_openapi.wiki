@@ -1,3 +1,6 @@
+# Architecture
+
+<img alt="image" src="https://github.com/user-attachments/assets/07de6cf7-2ea1-4776-b112-05e0022a9021" />
 
 # Concepts
 
